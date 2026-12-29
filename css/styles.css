@@ -1,0 +1,725 @@
+/* ==========================================================================
+   Personal Website Styles (built on Pico CSS v2)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --header-height: 4.25rem;
+  --progress-height: 3px;
+  --surface-subtle: light-dark(rgba(255, 255, 255, 0.88), rgba(19, 23, 31, 0.88));
+  --border-subtle: light-dark(rgba(15, 23, 42, 0.1), rgba(226, 232, 240, 0.14));
+  --badge-bg: light-dark(#e2e8f0, #1e293b);
+  --badge-fg: light-dark(#334155, #cbd5e1);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  inset-block-start: 0.75rem;
+}
+
+/* ==========================================================================
+   Sticky Header, Responsive Navigation & Scroll Progress Bar
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  padding: 0;
+  background: var(--surface-subtle);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: var(--header-height);
+  padding-block: 0.5rem;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--pico-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-brand:hover {
+  color: var(--pico-primary);
+}
+
+.brand-monogram {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  border-radius: 6px;
+  background: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Override Pico nav spacing and negative margins inside header */
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.site-nav ul.site-menu,
+.site-nav ul.site-menu:first-of-type,
+.site-nav ul.site-menu:last-of-type {
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  align-items: stretch;
+}
+
+.site-nav ul.site-menu > li {
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav ul.site-menu > li > a {
+  margin: 0;
+}
+
+/* Hamburger button (narrow default) */
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--pico-color);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.menu-button:hover,
+.menu-button:focus-visible {
+  background: var(--pico-secondary-hover-background);
+  color: var(--pico-secondary-inverse);
+  border-color: transparent;
+}
+
+/* Mobile popover menu (default narrow layout) */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-menu {
+  position: fixed;
+  inset: auto;
+  /* Fallback offset for browsers without CSS Anchor Positioning */
+  inset-block-start: calc(var(--header-height) + 0.5rem);
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(82dvw, 18rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: auto;
+  max-block-size: calc(100dvh - 6rem);
+  margin: 0;
+  margin-block-start: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-background-color);
+  box-shadow: var(--pico-card-box-shadow);
+  overflow-y: auto;
+}
+
+.site-menu:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+
+.site-menu a {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: calc(var(--pico-border-radius) * 0.75);
+  color: var(--pico-color);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.site-menu a:hover,
+.site-menu a:focus-visible {
+  background: var(--badge-bg);
+  color: var(--pico-primary);
+}
+
+.site-menu a[aria-current="location"] {
+  color: var(--pico-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu[popover] {
+    opacity: 0;
+    translate: 0 -0.4rem;
+    transition: opacity 150ms ease, translate 150ms ease, display 150ms ease, overlay 150ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .site-menu[popover]:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .site-menu[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -0.4rem;
+    }
+  }
+}
+
+/* Wide inline navigation layout */
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-nav ul.site-menu,
+.site-header.is-wide .site-nav ul.site-menu:first-of-type,
+.site-header.is-wide .site-nav ul.site-menu:last-of-type {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  translate: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-wide .site-menu a {
+  padding: 0.4rem 0.65rem;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.45rem;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--pico-color);
+  line-height: 1;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background: var(--badge-bg);
+  color: var(--pico-primary);
+  border-color: var(--pico-primary);
+}
+
+/* Branching for theme toggle icon states (works even without JS) */
+.theme-toggle .theme-option-light,
+.theme-toggle .theme-option-dark {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+/* When dark is active, show the "Switch to light" (sun) option */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-option-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-option-light {
+    display: inline-flex;
+  }
+}
+
+/* When light is active, show the "Switch to dark" (moon) option */
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .theme-option-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-toggle .theme-option-dark {
+    display: inline-flex;
+  }
+}
+
+/* Scroll Progress Bar under the sticky nav bar */
+.scroll-progress-track {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--progress-height);
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#scroll-progress {
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--pico-primary);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    #scroll-progress {
+      transform: none;
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-track {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Main Content & Sections
+   ========================================================================== */
+
+main.container {
+  padding-block: 2.5rem 4rem;
+}
+
+.page-section {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  padding-block: 2.25rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.page-section:first-child {
+  padding-block-start: 0.5rem;
+}
+
+.page-section:last-child {
+  border-block-end: 0;
+}
+
+.section-header {
+  margin-block-end: 1.75rem;
+}
+
+.section-header h2 {
+  margin-block-end: 0.35rem;
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--pico-muted-color);
+  font-size: 0.98rem;
+}
+
+.subsection {
+  margin-block-start: 2rem;
+}
+
+.subsection:first-of-type {
+  margin-block-start: 0;
+}
+
+.subsection-title {
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pico-muted-color);
+  margin-block-end: 1rem;
+  padding-block-end: 0.4rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Section 1: Intro / Hero
+   ========================================================================== */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .intro-grid {
+    grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.intro-photo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.intro-photo {
+  inline-size: 100%;
+  max-inline-size: 230px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--pico-card-box-shadow);
+}
+
+.intro-heading h1 {
+  margin-block-end: 0.25rem;
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+}
+
+.intro-role {
+  margin-block-end: 1.25rem;
+  color: var(--pico-muted-color);
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+
+.intro-cta {
+  margin-block: 1.25rem;
+  padding: 0.9rem 1.15rem;
+  border-inline-start: 3px solid var(--pico-primary);
+  border-radius: 0 var(--pico-border-radius) var(--pico-border-radius) 0;
+  background: var(--pico-card-background-color);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.intro-cta p {
+  margin: 0;
+}
+
+.intro-cta a {
+  font-weight: 600;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block-start: 1.25rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--pico-border-radius);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--pico-color);
+  background: var(--pico-card-background-color);
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  border-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+/* ==========================================================================
+   Cards: Works, Open Source Software, Datasets
+   ========================================================================== */
+
+.entry-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.entry-card {
+  margin: 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-background-color);
+  box-shadow: none;
+}
+
+.entry-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-block-end: 0.35rem;
+}
+
+.entry-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.entry-meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--pico-muted-color);
+}
+
+.entry-venue {
+  font-style: italic;
+}
+
+.entry-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 0.4rem;
+}
+
+.entry-badge {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (min-width: 576px) {
+  .entry-header {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .entry-header > .entry-badge,
+  .entry-header > .entry-badges {
+    margin-inline-start: auto;
+  }
+}
+
+.entry-summary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-start: 1rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.action-link,
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--pico-border-radius);
+  background: transparent;
+  color: var(--pico-color);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1.3;
+  cursor: pointer;
+  width: auto;
+}
+
+.action-link:hover,
+.action-link:focus-visible,
+.action-button:hover,
+.action-button:focus-visible {
+  border-color: var(--pico-primary);
+  color: var(--pico-primary);
+  background: transparent;
+}
+
+.action-button.is-copied {
+  border-color: var(--pico-ins-color);
+  color: var(--pico-ins-color);
+}
+
+/* ==========================================================================
+   Section 5: Contact Form
+   ========================================================================== */
+
+.contact-card {
+  max-inline-size: 42rem;
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-background-color);
+  box-shadow: none;
+}
+
+.contact-note {
+  margin-block-start: 0.75rem;
+  margin-block-end: 0;
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding-block: 2rem;
+  border-block-start: 1px solid var(--border-subtle);
+  color: var(--pico-muted-color);
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Forced colors support */
+@media (forced-colors: active) {
+  .site-header,
+  .site-menu,
+  .entry-card,
+  .contact-card,
+  .social-link,
+  .action-link,
+  .action-button,
+  .menu-button,
+  .theme-toggle {
+    border-color: ButtonText;
+  }
+
+  #scroll-progress {
+    background: Highlight;
+  }
+}

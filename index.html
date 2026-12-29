@@ -1,187 +1,2414 @@
-<!DOCTYPE HTML>
-<!--
-	Miniport by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Luigi Palumbo</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
-		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
-	</head>
-	<body>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const stored = localStorage.getItem("color-scheme");
+        if (stored === "light" || stored === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+          document.documentElement.dataset.theme = stored;
+        }
+      } catch {}
+    </script>
+    <title>Luigi Palumbo — Economist, Data Scientist &amp; Jack of All Trades</title>
+    <meta
+      name="description"
+      content="Personal website of Luigi Palumbo. Research, open source software, datasets, courses, and contact."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-		<!-- Nav -->
-			<nav id="nav">
-				<ul class="container">
-					<li><a href="#top">Luigi</a></li>
-					<li><a href="#work">Projects</a></li>
-					<li><a href="#contact">Contact</a></li>
-				</ul>
-			</nav>
+    <!-- Sticky Header, Responsive Navbar & Scroll Progress Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-brand" href="#about">
+          <span class="brand-monogram" aria-hidden="true">LP</span>
+          <span>Luigi Palumbo</span>
+        </a>
 
-		<!-- Home -->
-			<div class="wrapper style1 first">
-				<article class="container" id="top">
-					<div class="row">
-						<div class="4u 12u(mobile)">
-							<span class="image fit"><img src="images/Luigi2.jpg" alt="Luigi" /></span>
-						</div>
-						<div class="8u 12u(mobile)">
-							<header>
-								<h1>Hi. I'm <strong>Luigi Palumbo</strong>.</h1>
-							</header>
-							<p>I am a young, energetic, and curious professional. I continuously look for new challenges and opportunities to exploit. I love to learn and apply new concepts. I am driven to shape the world of tomorrow and make it a better place.</p>
-							<p>My academic background includes Management and Econometric studies, with a set of specialisations in City Center Management, Entrepreneurship, and Innovation.</p>
-							<p>My professional experience is mostly focused on sales, with a strong consultative approach. I am used to manage multiple projects at the same time and operate in a multinational/multicultural context.</p>
-							<p>Get in touch with me on <a href="https://hk.linkedin.com/in/palumboluigi" target="_blank">LinkedIn</a> or <a href="https://twitter.com/luigi_palumbo" target="_blank">Twitter</a>.</p>
+        <div class="header-controls">
+          <nav class="site-nav" aria-label="Primary">
+            <button
+              class="menu-button"
+              type="button"
+              popovertarget="site-menu"
+              popovertargetaction="toggle"
+              aria-controls="site-menu"
+              aria-expanded="false"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+              <span>Menu</span>
+            </button>
 
-							<a href="#work" class="button big scrolly">Have a look at my projects</a>
-						</div>
-					</div>
-				</article>
-			</div>
+            <ul id="site-menu" class="site-menu" popover="auto">
+              <li><a href="#about" aria-current="location">About</a></li>
+              <li><a href="#works">Research</a></li>
+              <li><a href="#software">Software</a></li>
+              <li><a href="#datasets">Datasets</a></li>
+              <li><a href="#courses">Courses</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
 
-		<!-- Work -->
-			<div class="wrapper style2">
-				<article id="work">
-					<header>
-						<h2>Here's all my past and present projects.</h2>
-						<p>I cannot hold myself doing something new.</p>
-					</header>
-					<div class="container">
-						<div class="row">
-							<div class="4u 12u(mobile)">
-								<section class="box style1">
-									<span class="image"><img src="images/pagita.png" alt="Pagita Logo" /></span>
-									<h3>Pagita</h3>
-									<p>I am the co-founder of <a href="http://www.pagita.com/" target="_blank">Pagita</a>.</p>
-									<p>Pagita is a mobile commerce solution for automatic vending machines. We registered a basic IP protection for the solution.</p>
-									<p>We secured funding from Invitalia (the Italian Government Investment Agency) and we are now finalizing the development of the system.</p>
-									<p>We will be ready to go to market soon, stay tuned.</p>
-								</section>
-							</div>
-							<div class="4u 12u(mobile)">
-								<section class="box style1">
-									<span class="image"><img src="images/luibao.png" alt="Luibao Logo" /></span>
-									<h3>Luibao</h3>
-									<p>I am the co-founder of <a href="http://www.luibao.com/" target="_blank">Luibao</a>.</p>
-									<p>Luibao started offering wine membership services in Hong Kong, helping people discovering new flavours with the guidance of wine experts.</p>
-									<p>After several months, we shifted focus on B2B trading, importing Italian Food & Beverage products towards Asia and Machinery components toward Europe</p>
-									<p>The long term vision is to become the trusted advisor for companies that need a bridge between Europe and Asia.</p>
-								</section>
-							</div>
-							<div class="4u 12u(mobile)">
-								<section class="box style1">
-									<span class="image"><img src="images/adusual.png" alt="AdUsual Logo" /></span>
-									<h3>AdUsual</h3>
-									<p>I am a co-founder of AdUsual.</p>
-									<p>AdUsual target is to develop unconventional advertising concepts.</p>
-									<p>We worked on a small scale pilot project in 2012 and 2013, but the project is frozen as now. Adusual Ltd was registered in the UK, but it was closed during 2020.</p>
-								</section>
-							</div>
-						</div>
-					</div>
-					<div class="container">
-						<div class="row">
-							<div class="4u 12u(mobile)">
-								<section class="box style1">
-									<span class="icon featured fa-recycle"></span>
-									<h3>Recikla Project</h3>
-									<p>I am the original creator and team leader of Recikla Project.</p>
-									<p>Recikla Project is a Social Innovation Project that aims to connect reverse vending machines to social networks, in order to provide rewards for and broadcast socially responsible behaviours, such as recycling waste. Citizens will receive news about their friends recycling and receiving rewards for their behaviours, and we expect this to drive a virtuous cycle among the social connections.</p>
-									<p>Recikla Project has been awarded a grant of €770.000 by the Italian Ministry of University and research (official documents available in Italian at: <a href="http://attiministeriali.miur.it/media/222384/dd_1222_integrazione_graduatoria_sin%20.pdf" target="_blank">1</a> – <a href="http://attiministeriali.miur.it/media/228601/allegato_2.pdf" target="_blank">2</a> ).</p>
-									<p>We are currently awaiting the Ministry to publish the executive documents for delivering the grants.</p>
-								</section>
-							</div>
-							<div class="4u 12u(mobile)">
-								<section class="box style1">
-									<span class="image"><img src="images/thesisbook.png" alt="Thesisbook Logo" /></span>
-									<h3>Thesisbook</h3>
-									<p>I created the Thesisbook project. Thesisbook goal is to valorise the effort put by University Graduates in writing their thesis and make the knowledge they generated available to the public.</p>
-									<p>Original plan was to further develop the platform, automate the thesis upload and publishing process, and integrate an anti-plagiarism engine. Due to lack of resources and negative outlook on the potential revenue streams, this project has been frozen. I had to take the website offline, as it become the target of DDoS attacks.</p>
-								</section>
-							</div>
-							<div class="4u 12u(mobile)">
-								<section class="box style1">
-									<span class="icon featured fa-hotel"></span>
-									<h3>Guestinnation</h3>
-									<p>I worked on the idea development for Guestinnation.</p>
-									<p>Guestinnation is a temporary social network for hotel guests, and a way for travellers to access special offers published by the hotels. On the hotel side, this is a new channel for up-selling goods and services to their customer base.</p>
-									<p>We secured a grant from Invitalia (the Italian Government Investment Agency), but subsequent disagreements within the team lead to the abandonment of the project.</p>
-								</section>
-							</div>
-						</div>
-					</div>
-					<div class="container">
-						<div class="row">
-							<div class="4u 12u(mobile)">
-								<section class="box style1">
-									<span class="image"><img src="images/domenicheverdi.png" alt="Domeniche Verdi Logo" /></span>
-									<h3>Domeniche Verdi</h3>
-									<p>I designed and managed the project “Domeniche Verdi” for the Town of <a href="http://en.wikipedia.org/wiki/Montefiascone" target="_blank">Montefiascone</a> (VT, Italy).</p>
-									<p>Domeniche Verdi is an initiative to incentive and promote environmentally positive behaviours. Citizen are invited to bring their recyclable waste to a collection point in the town main square. We also organised an home pickup service for bulky waste. Every citizen that participated in the initiative received a honour mention called “Cittadino Virtuoso” (“Virtuous Citizen”) and our sponsors provided gifts for the children.</p>
-									<p>I proposed the concept and lead the organisation of the five dates we realised with the Town of Montefiascone. My responsibility span from project management to online marketing, and to “hands-on” waste collection.</p>
-								</section>
-							</div>
-						</div>
-					</div>
-					<footer>
-						<p>Do you want to have a chat with me?</p>
-						<a href="#contact" class="button big scrolly">Get in touch with me</a>
-					</footer>
-				</article>
-			</div>
+          <button type="button" class="theme-toggle" data-theme-toggle>
+            <span class="theme-option-light">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <span class="visually-hidden">Switch to light theme</span>
+            </span>
+            <span class="theme-option-dark">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <span class="visually-hidden">Switch to dark theme</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-progress-track">
+        <div id="scroll-progress"></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <!-- ================================================================
+           1. Short Intro
+           ================================================================ -->
+      <section id="about" class="page-section" aria-labelledby="about-heading">
+        <div class="intro-grid">
+          <div class="intro-photo-wrap">
+            <img
+              class="intro-photo"
+              src="images/LP_profile_small.jpeg"
+              alt="Portrait of Luigi Palumbo"
+              width="2496"
+              height="1664"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="intro-body">
+            <div class="intro-heading">
+              <h1 id="about-heading">Luigi Palumbo</h1>
+              <p class="intro-role">Economist, Data Scientist &amp; Jack of All Trades</p>
+            </div>
+
+            <p>
+              I am an unconventional researcher in economics and statistics,
+              driven by curiosity and a habit of exploring well beyond the
+              boundaries of those disciplines. Before moving into research, I
+              worked in enterprise IT sales and founded a couple of
+              startups, making plenty of mistakes along the way and, hopefully,
+              learning from a few of them. Living and working across Europe,
+              North America, and Asia has also shaped how I think, exposing me
+              to diverse cultures and perspectives.
+            </p>
+
+            <p>
+              Today, the core of my work focuses on extracting timely insights
+              on inflation from high-frequency data to inform monetary policy
+              decisions. My toolkit spans the full data pipeline: from web
+              scraping and API-based data acquisition to cleaning,
+              transformation, and econometric modeling. I also conduct research
+              both <em>on</em> and <em>with</em> AI, with a particular focus on
+              large language models and time-series foundation models.
+            </p>
+
+            <p>
+              I am a strong advocate for reproducible research and open-source
+              scientific tooling. Below you will find my publications and
+              ongoing research, open-source software packages, curated datasets,
+              courses I delivered as a trainer, and a way to get in touch.
+            </p>
+
+            <aside class="intro-cta" aria-label="Collaboration call to action">
+              <p>
+                <strong>Looking for granular price data?</strong> I have far
+                more data than I could ever explore myself and am always open to
+                coauthorships.<br><a href="#datasets">Have a look at my datasets</a> and <a href="#contact">send me a message</a> to
+                discuss!
+              </p>
+            </aside>
+
+            <div class="social-links" aria-label="Social links">
+              <a
+                class="social-link"
+                href="https://www.linkedin.com/in/palumboluigi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                class="social-link"
+                href="https://github.com/paluigi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"
+                  />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2. List of Works
+           ================================================================ -->
+      <section id="works" class="page-section" aria-labelledby="works-heading">
+        <div class="section-header">
+          <h2 id="works-heading">Research &amp; Works</h2>
+          <p class="section-subtitle">
+            Peer-reviewed publications, working papers (a few of which may be
+            indefinitely parked), and ongoing research projects.
+          </p>
+        </div>
+
+        <!-- 2a. Published Works -->
+        <div class="subsection" aria-labelledby="published-heading">
+          <h3 id="published-heading" class="subsection-title">
+            Published Works
+          </h3>
+          <div class="entry-list">
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Territorial disparities in organic food markets: Evidence from
+                  scanner data in Italy
+                </h4>
+                <span class="entry-badge">2026</span>
+              </div>
+              <p class="entry-meta">
+                With Ilaria Benedetti and Tiziana Laureti &middot;
+                <span class="entry-venue">
+                  Socio-Economic Planning Sciences
+                </span>
+              </p>
+              <p class="entry-summary">
+                Investigates territorial inequalities and spatial disparities in
+                the Italian organic food market using nationally representative
+                retail scanner data covering 103 Italian provinces. We introduce
+                indicators of local availability and market diffusion to assess
+                geographic access to sustainable diets and document persistent
+                regional divides in organic food consumption.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.1016/j.seps.2026.102525"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Published Version (DOI)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@article{benedetti2026territorial,
+  title     = {Territorial disparities in organic food markets: Evidence from scanner data in Italy},
+  author    = {Benedetti, Ilaria and Laureti, Tiziana and Palumbo, Luigi},
+  journal   = {Socio-Economic Planning Sciences},
+  volume    = {106},
+  pages     = {102525},
+  year      = {2026},
+  publisher = {Pergamon},
+  doi       = {10.1016/j.seps.2026.102525}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Measuring what we misjudge: Exploring the potential and
+                  limitations of AI for food waste quantification
+                </h4>
+                <span class="entry-badge">2026</span>
+              </div>
+              <p class="entry-meta">
+                With Mengting Yu, Clara Cicatiello, Tiziana Laureti, and Luca
+                Secondi &middot;
+                <span class="entry-venue">Detritus</span>
+              </p>
+              <p class="entry-summary">
+                Evaluates AI-based image analysis for food waste quantification
+                under real-world conditions by comparing AI-estimated and
+                human-estimated waste weights against scale-measured benchmarks.
+                While AI shows promise as a scalable measurement tool,
+                portion-size effects and variability across models underscore
+                the need for careful model selection and broader, more diverse
+                training datasets.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.31025/2611-4135/2026.20621"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Published Version (DOI)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@article{yu2026measuring,
+  title   = {Measuring what we misjudge: Exploring the potential and limitations of AI for food waste quantification},
+  author  = {Yu, Mengting and Palumbo, Luigi and Cicatiello, Clara and Laureti, Tiziana and Secondi, Luca},
+  journal = {Detritus},
+  volume  = {36},
+  pages   = {3--14},
+  year    = {2026},
+  doi     = {10.31025/2611-4135/2026.20621}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Price variations in food products: A time series dataset for
+                  analysis across regions in Italian supermarkets
+                </h4>
+                <span class="entry-badge">2025</span>
+              </div>
+              <p class="entry-meta">
+                With Daniele Sasso, Luca Bacco, Juri Marcucci, Niccolò Salvini,
+                Tiziana Laureti, and Luca Vollero &middot;
+                <span class="entry-venue">Data in Brief</span>
+              </p>
+              <p class="entry-summary">
+                Presents an open-access daily time-series dataset of web-scraped
+                retail food prices (meat, fruits, and vegetables) collected
+                between December 2020 and March 2023 across Italian online
+                supermarkets mapped to physical stores and provinces. Products
+                are standardized under ISTAT's 5-digit COICOP classification to
+                support research on regional price disparities and food
+                inflation.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.1016/j.dib.2025.112089"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Published Version (DOI)
+                </a>
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.5281/zenodo.14927602"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Dataset (Zenodo)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@article{sasso2025price,
+  title     = {Price variations in food products: A time series dataset for analysis across regions in Italian supermarkets},
+  author    = {Sasso, Daniele and Bacco, Luca and Palumbo, Luigi and Marcucci, Juri and Salvini, Niccol{\`o} and Laureti, Tiziana and Vollero, Luca},
+  journal   = {Data in Brief},
+  volume    = {59},
+  pages     = {112089},
+  year      = {2025},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.dib.2025.112089}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Saving food surplus and developing new business models:
+                  Exploring the potential of &lsquo;Too Good To Go&rsquo; at
+                  territorial level using web-scraped data
+                </h4>
+                <span class="entry-badge">2025</span>
+              </div>
+              <p class="entry-meta">
+                With Mengting Yu, Luca Secondi, and Tiziana Laureti &middot;
+                <span class="entry-venue">Big Data Research</span>
+              </p>
+              <p class="entry-summary">
+                Examines the territorial potential and business-model dynamics
+                of the food-surplus platform <em>Too Good To Go</em> using
+                granular web-scraped offering data. Analyzes how local retail
+                characteristics, store categories, and spatial factors shape
+                surplus-food redistribution and digital platform adoption across
+                territories.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.1016/j.bdr.2025.100536"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Published Version (DOI)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@article{yu2025saving,
+  title     = {Saving food surplus and developing new business models: Exploring the potential of `Too Good To Go' at territorial level using web-scraped data},
+  author    = {Yu, Mengting and Secondi, Luca and Laureti, Tiziana and Palumbo, Luigi},
+  journal   = {Big Data Research},
+  volume    = {40},
+  pages     = {100536},
+  year      = {2025},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.bdr.2025.100536}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Sanctions and Russian online prices
+                </h4>
+                <span class="entry-badge">2024</span>
+              </div>
+              <p class="entry-meta">
+                With Jonathan Benchimol &middot;
+                <span class="entry-venue">
+                  Journal of Economic Behavior &amp; Organization
+                </span>
+              </p>
+              <p class="entry-summary">
+                Investigates the impact of international economic sanctions on
+                Russian retail price dynamics and inflation using high-frequency
+                web-scraped online price data. Documents heterogeneous
+                pass-through across product categories and brand origins,
+                providing granular empirical evidence on how sanctions transmit
+                to consumer prices.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.1016/j.jebo.2024.07.013"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Published Version (DOI)
+                </a>
+                <a
+                  class="action-link"
+                  href="https://www.bancaditalia.it/pubblicazioni/temi-discussione/2024/2024-1468/index.html?com.dotmarketing.htmlpage.language=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Bank of Italy Working Paper (No. 1468)
+                </a>
+                <a
+                  class="action-link"
+                  href="https://data.mendeley.com/datasets/n3zjsfdbvr/2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Dataset (Mendeley Data)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@article{benchimol2024sanctions,
+  title     = {Sanctions and Russian online prices},
+  author    = {Benchimol, Jonathan and Palumbo, Luigi},
+  journal   = {Journal of Economic Behavior \& Organization},
+  volume    = {225},
+  pages     = {483--521},
+  year      = {2024},
+  publisher = {North-Holland},
+  doi       = {10.1016/j.jebo.2024.07.013}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Computation of High-Frequency Sub-National Spatial Consumer
+                  Price Indexes Using Web Scraping Techniques
+                </h4>
+                <span class="entry-badge">2022</span>
+              </div>
+              <p class="entry-meta">
+                With Ilaria Benedetti, Tiziana Laureti, and Brandon Rose
+                &middot;
+                <span class="entry-venue">Economies</span>
+              </p>
+              <p class="entry-summary">
+                Explores the use of web-scraped retail price data to compute
+                monthly sub-national Spatial Price Indexes (SPIs) across U.S.
+                cities. Applying a Time-Interaction-Region Product Dummy (TiRPD)
+                multilateral stochastic model to CPI-U entry-level items, we
+                show that online prices can complement traditional surveys to
+                capture local cost-of-living differences and regional
+                seasonality.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.3390/economies10040095"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Published Version (DOI)
+                </a>
+                <a
+                  class="action-link"
+                  href="https://data.mendeley.com/datasets/w293jxpggj/2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Dataset (Mendeley Data)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@article{benedetti2022computation,
+  title     = {Computation of High-Frequency Sub-National Spatial Consumer Price Indexes Using Web Scraping Techniques},
+  author    = {Benedetti, Ilaria and Laureti, Tiziana and Palumbo, Luigi and Rose, Brandon},
+  journal   = {Economies},
+  volume    = {10},
+  number    = {4},
+  pages     = {95},
+  year      = {2022},
+  publisher = {MDPI},
+  doi       = {10.3390/economies10040095}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  A Multi-dimensional Clustering on Fuzzy Metrics to Classify
+                  CPG Pricing and Price Promotion
+                </h4>
+                <span class="entry-badge">2021</span>
+              </div>
+              <p class="entry-meta">
+                With Tiziana Laureti and Ilaria Benedetti &middot;
+                <span class="entry-venue">
+                  Analysis of Socio-Economic Conditions: Insights from a Fuzzy
+                  Multi-dimensional Approach (Routledge)
+                </span>
+              </p>
+              <p class="entry-summary">
+                Applies multi-dimensional clustering built on fuzzy metrics to
+                analyze and classify pricing and promotional strategies in
+                consumer packaged goods (CPG) markets. Leveraging fuzzy set
+                theory captures the overlapping, ambiguous characteristics of
+                retail pricing dynamics and promotional behaviors across
+                consumer categories.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.4324/9781003053712-20"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Published Chapter (DOI)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@incollection{palumbo2021multi,
+  title     = {A Multi-dimensional Clustering on Fuzzy Metrics to Classify CPG Pricing and Price Promotion},
+  author    = {Palumbo, Luigi and Laureti, Tiziana and Benedetti, Ilaria},
+  booktitle = {Analysis of Socio-Economic Conditions: Insights from a Fuzzy Multi-dimensional Approach},
+  pages     = {302--324},
+  year      = {2021},
+  publisher = {Routledge},
+  doi       = {10.4324/9781003053712-20}
+}
+              </script>
+            </article>
+          </div>
+        </div>
+
+        <!-- 2b. Working Papers -->
+        <div class="subsection" aria-labelledby="wp-heading">
+          <h3 id="wp-heading" class="subsection-title">Working Papers</h3>
+          <div class="entry-list">
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Nowcasting the Italian consumer price index using online
+                  prices and machine learning
+                </h4>
+                <span class="entry-badge">2026</span>
+              </div>
+              <p class="entry-meta">
+                With Luca Bacco, Tiziana Laureti, Juri Marcucci, Daniele Sasso,
+                and Luca Vollero &middot;
+                <span class="entry-venue">
+                  Bank of Italy, Questioni di Economia e Finanza (Occasional
+                  Papers) No. 1026
+                </span>
+              </p>
+              <p class="entry-summary">
+                Evaluates the use of high-frequency web-scraped online food
+                prices collected across major Italian supermarkets together with
+                machine learning models to nowcast components of the Italian
+                Consumer Price Index. Shows that granular online price series
+                provide timely inflation signals and improve short-term forecast
+                accuracy during episodes of heightened volatility.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://www.bancaditalia.it/pubblicazioni/qef/2026-1026/index.html?com.dotmarketing.htmlpage.language=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Bank of Italy (QEF No. 1026)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@techreport{bacco2026nowcasting,
+  title       = {Nowcasting the Italian consumer price index using online prices and machine learning},
+  author      = {Bacco, Luca and Laureti, Tiziana and Marcucci, Juri and Palumbo, Luigi and Sasso, Daniele and Vollero, Luca},
+  institution = {Bank of Italy},
+  type        = {Questioni di Economia e Finanza (Occasional Papers)},
+  number      = {1026},
+  year        = {2026}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  BankGPT: the use of Large Language Models in official
+                  communications
+                </h4>
+                <span class="entry-badge">2026</span>
+              </div>
+              <p class="entry-meta">
+                With Claudia Biancotti, Carolina Camassa, Marco Fruzzetti, and
+                Myriam Portaluri &middot;
+                <span class="entry-venue">BIS IFC Bulletins No. 67</span>
+              </p>
+              <p class="entry-summary">
+                Explores how Large Language Models can be safely and effectively
+                deployed to assist central banks in drafting, summarizing, and
+                analyzing official communications. Evaluates practical
+                architectures and governance safeguards to maintain institutional
+                precision, tone, and accountability while mitigating
+                hallucination and data-leakage risks.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://www.bis.org/2026-07/ifcb67_11.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  IFC Bulletin chapter
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@incollection{biancotti2026bankgpt,
+  title     = {BankGPT: the use of Large Language Models in official communications},
+  author    = {Biancotti, Claudia and Camassa, Carolina and Fruzzetti, Marco and Palumbo, Luigi and Portaluri, Myriam},
+  booktitle = {IFC Bulletins},
+  volume    = {67},
+  publisher = {Bank for International Settlements},
+  year      = {2026}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Strategic Product Disclosure and Obfuscation in the Coffee
+                  Market under Rational Inattention
+                </h4>
+                <span class="entry-badge">2026</span>
+              </div>
+              <p class="entry-meta">
+                With Stefano Castriota, Fernando Payró Chew, and Amedeo Piolatto
+                &middot;
+                <span class="entry-venue">
+                  Barcelona School of Economics Working Papers No. 1609
+                </span>
+              </p>
+              <p class="entry-summary">
+                Investigates how firms use selective disclosure and strategic
+                obfuscation to sustain pricing power when consumers face
+                information-processing costs. Combining a rational-inattention
+                model with data on 145 ground coffee products in Italian
+                supermarkets, we find a threshold equilibrium where high-quality
+                brands disclose Arabica content to earn a premium while
+                lower-quality brands obfuscate.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://bw.bse.eu/wp-content/uploads/1609_compressed.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  BSE Working Paper 1609
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@techreport{castriota2026strategic,
+  title       = {Strategic Product Disclosure and Obfuscation in the Coffee Market under Rational Inattention},
+  author      = {Castriota, Stefano and Palumbo, Luigi and Payr{\'o} Chew, Fernando and Piolatto, Amedeo},
+  institution = {Barcelona School of Economics},
+  type        = {BSE Working Papers},
+  number      = {1609},
+  year        = {2026}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Nowcasting Italian Airfare Inflation: Identifying Index
+                  Weights from High-Frequency Digital Fares
+                </h4>
+                <span class="entry-badge">2026</span>
+              </div>
+              <p class="entry-meta">
+                With Francesco Corsello, Mengting Yu, and Tiziana Laureti
+                &middot;
+                <span class="entry-venue">Working Paper</span>
+              </p>
+              <p class="entry-summary">
+                Examines real-time nowcasting of monthly inflation for the
+                Italian HICP sub-index on passenger air transport using
+                high-frequency digital ticket quotes collected via the Amadeus
+                travel API. Develops a framework to identify implicit index
+                weights and improve timely tracking of this highly volatile
+                services component.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6979066"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SSRN
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@unpublished{palumbo2026airfare,
+  title  = {Nowcasting Italian Airfare Inflation: Identifying Index Weights from High-Frequency Digital Fares},
+  author = {Palumbo, Luigi and Corsello, Francesco and Yu, Mengting and Laureti, Tiziana},
+  year   = {2026}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  GIGO: Automated Recovery of Price Time Series from Chart
+                  Images via Anchor-Point Calibration
+                </h4>
+                <span class="entry-badge">2026</span>
+              </div>
+              <p class="entry-meta">
+                With Niccolò Salvini and Tiziana Laureti &middot;
+                <span class="entry-venue">Zenodo Preprint</span>
+              </p>
+              <p class="entry-summary">
+                Introduces GIGO, an automated computer-vision pipeline for
+                reconstructing historical daily price time series from
+                price-tracking chart images. Rather than relying on error-prone
+                OCR for axis labels, the method calibrates axes using exact
+                product metadata anchor points and combines Hough transforms
+                with color-based curve tracing to recover granular price
+                trajectories.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.5281/zenodo.18834548"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Zenodo
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@misc{salvini2026gigo,
+  title     = {GIGO: Automated Recovery of Price Time Series from Chart Images via Anchor-Point Calibration},
+  author    = {Salvini, Niccol{\`o} and Laureti, Tiziana and Palumbo, Luigi},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.18834548}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Spatial Price Indices for Hotel Accommodation in Italy: New
+                  Evidence from Web-Scraped Data
+                </h4>
+                <span class="entry-badge">2026</span>
+              </div>
+              <p class="entry-meta">
+                With Niccolò Salvini, Ilaria Benedetti, and Tiziana Laureti
+                &middot;
+                <span class="entry-venue">Zenodo Preprint</span>
+              </p>
+              <p class="entry-summary">
+                Constructs sub-national spatial price indices for hotel
+                accommodation across Italy using web-scraped online booking
+                data. Examines territorial price dispersion and seasonal
+                variation in hospitality services, illustrating how high-frequency
+                digital price quotes can enrich regional cost-of-living
+                comparisons.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.5281/zenodo.18889883"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Zenodo
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@misc{salvini2026hotel,
+  title     = {Spatial Price Indices for Hotel Accommodation in Italy: New Evidence from Web-Scraped Data},
+  author    = {Salvini, Niccol{\`o} and Benedetti, Ilaria and Laureti, Tiziana and Palumbo, Luigi},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.18889883}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Finding the Goldilocks Data Collection Frequency for the
+                  Consumer Price Index
+                </h4>
+                <span class="entry-badge">2024</span>
+              </div>
+              <p class="entry-meta">
+                With Tiziana Laureti &middot;
+                <span class="entry-venue">SSRN Working Paper No. 4832198</span>
+              </p>
+              <p class="entry-summary">
+                Proposes a theoretical and empirical framework to help National
+                Statistical Institutes determine optimal data-collection
+                frequencies when building consumer price indices from
+                high-frequency web-scraped data, balancing measurement precision
+                against collection and processing costs.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4832198"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SSRN
+                </a>
+                <a
+                  class="action-link"
+                  href="https://zenodo.org/records/18896309"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Dataset (Zenodo)
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@techreport{palumbo2024goldilocks,
+  title       = {Finding the Goldilocks Data Collection Frequency for the Consumer Price Index},
+  author      = {Palumbo, Luigi and Laureti, Tiziana},
+  institution = {SSRN},
+  number      = {4832198},
+  year        = {2024},
+  url         = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4832198}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Assessing Food Affordability in Italy: A Spatial-Temporal
+                  Analysis Using Web-Scraped Data
+                </h4>
+                <span class="entry-badge">2024</span>
+              </div>
+              <p class="entry-meta">
+                With Ilaria Benedetti, Federico Crescenzi, and Tiziana Laureti
+                &middot;
+                <span class="entry-venue">SSRN Working Paper No. 4759493</span>
+              </p>
+              <p class="entry-summary">
+                Examines spatial and temporal patterns of food affordability
+                across Italian territories by combining high-frequency
+                web-scraped supermarket price data with local economic
+                indicators. Highlights regional heterogeneity in household
+                exposure to food price inflation.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4759493"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SSRN
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@techreport{benedetti2024affordability,
+  title       = {Assessing Food Affordability in Italy: A Spatial-Temporal Analysis Using Web-Scraped Data},
+  author      = {Benedetti, Ilaria and Crescenzi, Federico and Laureti, Tiziana and Palumbo, Luigi},
+  institution = {SSRN},
+  number      = {4759493},
+  year        = {2024},
+  url         = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4759493}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  A geostatistical fuzzy index to measure geographical and
+                  population coverage of consumer prices collection: The case of
+                  groceries webscraping in Italy
+                </h4>
+                <span class="entry-badge">2022</span>
+              </div>
+              <p class="entry-meta">
+                With Tiziana Laureti, Gianni Betti, and Ilaria Benedetti
+                &middot;
+                <span class="entry-venue">SSRN Working Paper No. 4279435</span>
+              </p>
+              <p class="entry-summary">
+                Introduces a geostatistical fuzzy index to jointly evaluate the
+                geographical and population coverage of alternative price
+                collection sources. Tested on web-scraped Italian grocery
+                prices, the index provides statistical agencies with a
+                quantitative tool to assess the spatial representativeness of
+                online price datasets.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4279435"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SSRN
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@techreport{palumbo2022geostatistical,
+  title       = {A geostatistical fuzzy index to measure geographical and population coverage of consumer prices collection: The case of groceries webscraping in Italy},
+  author      = {Palumbo, Luigi and Laureti, Tiziana and Betti, Gianni and Benedetti, Ilaria},
+  institution = {SSRN},
+  number      = {4279435},
+  year        = {2022},
+  url         = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4279435}
+}
+              </script>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Online Wine Ratings Determinants: The Case of Red Wines From
+                  Apulia
+                </h4>
+                <span class="entry-badge">2022</span>
+              </div>
+              <p class="entry-meta">
+                With Enrico Mazzoli and Mengting Yu &middot;
+                <span class="entry-venue">SSRN Working Paper No. 4179794</span>
+              </p>
+              <p class="entry-summary">
+                Analyzes the determinants of crowdsourced online wine ratings
+                using web-scraped data from digital platforms for red wines from
+                Apulia. Evaluates how price, denominations, vintage, and
+                observable product attributes shape consumer quality perceptions
+                in online wine markets.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4179794"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SSRN
+                </a>
+                <button
+                  type="button"
+                  class="action-button"
+                  data-copy-bibtex
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span class="copy-label">Copy BibTeX</span>
+                </button>
+              </div>
+              <script type="text/plain" class="bibtex-source">
+@techreport{palumbo2022wine,
+  title       = {Online Wine Ratings Determinants: The Case of Red Wines From Apulia},
+  author      = {Palumbo, Luigi and Mazzoli, Enrico and Yu, Mengting},
+  institution = {SSRN},
+  number      = {4179794},
+  year        = {2022},
+  url         = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4179794}
+}
+              </script>
+            </article>
+          </div>
+        </div>
+
+        <!-- 2c. Work in Progress -->
+        <div class="subsection" aria-labelledby="wip-heading">
+          <h3 id="wip-heading" class="subsection-title">Work in Progress</h3>
+          <div class="entry-list">
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Cap it if you can: Italy&rsquo;s voluntary fuel price cap of
+                  2026
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">With Stefano Pica</p>
+              <p class="entry-summary">
+                Evaluates the price, inflation, and competitive spillover
+                effects of Italy&rsquo;s voluntary fuel price caps using daily
+                station-level prices and a cross-country
+                difference-in-differences design against the rest of the euro
+                area.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  PyIndexNum and PyIndexGUI: A Python Toolkit for Index Number
+                  Calculation
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">With Mengting Yu</p>
+              <p class="entry-summary">
+                Introduces PyIndexNum, a Polars-backed Python library for
+                bilateral and multilateral price index calculation, together
+                with its companion desktop application (PyIndexGUI) and an
+                experimental browser-based TypeScript port, validated and
+                benchmarked against existing R packages.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Nowcasting Accommodation HICP in Italy with Online Price Data
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">With Simone Alberto Distefano</p>
+              <p class="entry-summary">
+                Explores how partially overlapping online hotel-price sources
+                can be harmonized to construct consistent accommodation
+                indicators and improve short-term nowcasts of Italy&rsquo;s
+                accommodation HICP.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Nowcasting HICP Through the Noise: Extracting signals from
+                  webscraping data with Chronos-2
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">With Juri Marcucci and Mengting Yu</p>
+              <p class="entry-summary">
+                Addresses the mismatch between noisy web-scraped product data
+                and official HICP baskets by pairing supervised product
+                selection via Lasso with a zero-shot time-series foundation
+                model (Chronos-2) to nowcast monthly inflation.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Low-Annotation, Taxonomy-Grounded Retrieval-Augmented
+                  Classification of Consumer Products under COICOP 2018
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">
+                With In&ecirc;s Nunes, Luca Vollero, Tiziana Laureti, and Luca
+                Bacco
+              </p>
+              <p class="entry-summary">
+                Proposes a taxonomy-grounded Retrieval-Augmented Classification
+                framework that maps multilingual retail product descriptions to
+                COICOP 2018 subclasses using LLM-generated synthetic exemplars
+                and official definitions, without requiring labeled training
+                data or fine-tuning.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Quantile time product dummy models for estimating cheapflation
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">
+                With Federico Crescenzi, Gholamreza Hajargasht, and Tiziana
+                Laureti
+              </p>
+              <p class="entry-summary">
+                Introduces the Quantile Time Product Dummy (qTPD) model to
+                measure distributional inflation across conditional price
+                quantiles without pre-assigning products to fixed price tiers,
+                with asymptotic inference theory and an illustration on
+                web-scraped food prices.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Do Supermarkets Pass VAT Cuts Through to Consumers? Evidence
+                  from Daily Web-Scraped Prices on Essential Goods
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">
+                With Simone Alberto Distefano, Marco Savegnago, and Alex
+                Tagliabracci
+              </p>
+              <p class="entry-summary">
+                Examines the dynamic pass-through of Italian VAT cuts and their
+                partial reversal on essential goods using daily web-scraped
+                supermarket prices, distinguishing regular list prices from
+                temporary promotional discounts and exploring heterogeneity
+                across retailers, brands, and locations.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Modernizing Consumer Price Indices in Uganda: A Hybrid
+                  Approach Using Web Scraping and Large Language Models
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">
+                With Edgar Niyimpa Mfite, Chris N. Mukiza, Vincent F. Ssennono,
+                Godfrey Nakisisa, Bob Robert Tumushiime, Alban Manishimwe, and
+                Federico Polidoro
+              </p>
+              <p class="entry-summary">
+                Reports a pilot collaboration between the Uganda Bureau of
+                Statistics, the World Bank, and the Bank of Italy combining web
+                scraping with locally hosted open-source LLMs to classify
+                products, extract features, and build quality-adjusted price
+                indices in a low-resource setting.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Forbidden bubbles. The impact of economic sanctions on
+                  Champagne prices and availability in Russia
+                </h4>
+                <span class="entry-badge">Draft</span>
+              </div>
+              <p class="entry-meta">With Mengting Yu and Angelo Zago</p>
+              <p class="entry-summary">
+                Analyzes the effects of the export ban on Champagne on retail
+                prices, assortment, and stock availability in Russia using daily
+                web-scraped data and a difference-in-differences comparison
+                against non-sanctioned wines.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3. Open Source Software
+           ================================================================ -->
+      <section
+        id="software"
+        class="page-section"
+        aria-labelledby="software-heading"
+      >
+        <div class="section-header">
+          <h2 id="software-heading">Open Source Software</h2>
+          <p class="section-subtitle">
+            Tools and libraries from my work and beyond.
+          </p>
+        </div>
+
+        <div class="entry-list">
+          <article class="entry-card">
+            <div class="entry-header">
+              <h4 class="entry-title">open-referee</h4>
+              <span class="entry-badge">Python</span>
+            </div>
+            <p class="entry-summary">
+              Self-hosted, open-source AI referee for academic manuscripts that
+              grounds its feedback in the literature and returns a structured
+              report with inline, severity-scored comments.
+            </p>
+            <div class="entry-actions">
+              <a
+                class="action-link"
+                href="https://github.com/paluigi/open-referee"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h4 class="entry-title">PyIndexNum</h4>
+              <span class="entry-badge">Python</span>
+            </div>
+            <p class="entry-summary">
+              High-performance Python library built on Polars for computing
+              bilateral and multilateral economic price index numbers, with
+              support for unbalanced panels and splicing methods.
+            </p>
+            <div class="entry-actions">
+              <a
+                class="action-link"
+                href="https://github.com/paluigi/PyIndexNum"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                class="action-link"
+                href="https://pypi.org/project/pyindexnum/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                PyPI
+              </a>
+              <a
+                class="action-link"
+                href="https://pyindexnum.readthedocs.io/en/latest/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read the Docs
+              </a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h4 class="entry-title">openalex-py</h4>
+              <span class="entry-badge">Python</span>
+            </div>
+            <p class="entry-summary">
+              Modern, async-first, fully typed Python client for the OpenAlex
+              API, built with Pydantic and httpx for cost-aware querying of
+              scholarly metadata.
+            </p>
+            <div class="entry-actions">
+              <a
+                class="action-link"
+                href="https://github.com/paluigi/openalex-py"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                class="action-link"
+                href="https://pypi.org/project/openalex-py/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                PyPI
+              </a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h4 class="entry-title">Congiuntura Live &amp; Congiuntura Agent</h4>
+              <span class="entry-badge">Python / JS</span>
+            </div>
+            <p class="entry-summary">
+              Aggregator and LLM processor of press releases from European
+              official statistics agencies, paired with a browser-run
+              multi-agent assistant for exploring the European economic outlook.
+            </p>
+            <div class="entry-actions">
+              <a
+                class="action-link"
+                href="https://github.com/paluigi/congiuntura-live"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub (Live)
+              </a>
+              <a
+                class="action-link"
+                href="https://github.com/paluigi/congiuntura-agent"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub (Agent)
+              </a>
+              <a
+                class="action-link"
+                href="https://congiuntura.by.gg8.eu/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Site
+              </a>
+              <a
+                class="action-link"
+                href="https://congiuntura-agent.by.gg8.eu/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Agent App
+              </a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h4 class="entry-title">RSSfier</h4>
+              <span class="entry-badge">Python</span>
+            </div>
+            <p class="entry-summary">
+              Self-hosted tool that turns any HTML web page into an RSS feed
+              through a visual point-and-click interface, with no coding
+              required.
+            </p>
+            <div class="entry-actions">
+              <a
+                class="action-link"
+                href="https://github.com/paluigi/RSSfier"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h4 class="entry-title">FormR</h4>
+              <span class="entry-badge">Rust</span>
+            </div>
+            <p class="entry-summary">
+              Lightweight, self-hosted form builder and backend backed by SQLite
+              that lets you embed forms on any site and receive submissions via
+              email and Telegram. It also powers the
+              <a href="#contact">contact form</a> on this website.
+            </p>
+            <div class="entry-actions">
+              <a
+                class="action-link"
+                href="https://github.com/paluigi/FormR"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h4 class="entry-title">mongo-http-api-ro</h4>
+              <span class="entry-badge">Python</span>
+            </div>
+            <p class="entry-summary">
+              Stateless, read-only HTTP proxy for MongoDB built with FastAPI
+              that exposes safe query endpoints while blocking write and
+              server-side script operations.
+            </p>
+            <div class="entry-actions">
+              <a
+                class="action-link"
+                href="https://github.com/paluigi/mongo-http-api-ro"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           4. Datasets
+           ================================================================ -->
+      <section
+        id="datasets"
+        class="page-section"
+        aria-labelledby="datasets-heading"
+      >
+        <div class="section-header">
+          <h2 id="datasets-heading">Datasets</h2>
+          <p class="section-subtitle">
+            Publicly released research datasets alongside others not yet
+            published.
+          </p>
+        </div>
+
+        <!-- 4a. Published Datasets -->
+        <div class="subsection" aria-labelledby="datasets-published-heading">
+          <h3 id="datasets-published-heading" class="subsection-title">
+            Published
+          </h3>
+          <div class="entry-list">
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">Daily energy prices in Italy</h4>
+                <span class="entry-badge">Embargoed</span>
+              </div>
+              <p class="entry-summary">
+                Prices of new gas and electricity utility contracts collected
+                daily in Italy between February and October 2022, paired with
+                energy operator market shares from ARERA. Companion dataset for
+                <em>Finding the Goldilocks Data Collection Frequency for the
+                Consumer Price Index</em>.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://zenodo.org/records/18896309"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Zenodo Repository
+                </a>
+              </div>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  COICOP 2018 classification &mdash; manual and synthetic
+                </h4>
+                <span class="entry-badge">Open Access</span>
+              </div>
+              <p class="entry-summary">
+                Companion datasets for retrieval-augmented classification of
+                consumer products under COICOP 2018, combining LLM-generated
+                synthetic exemplars grounded in official definitions with
+                expert-labeled retail product descriptions.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://zenodo.org/records/18459651"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Zenodo Repository
+                </a>
+              </div>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Variations of Food Prices in Italian Supermarkets
+                </h4>
+                <span class="entry-badge">Open Access</span>
+              </div>
+              <p class="entry-summary">
+                Daily web-scraped retail price time series for meat, fruit, and
+                vegetable products collected from Italian supermarkets between
+                December 2020 and March 2023, standardized with COICOP5 codes
+                and store/province identifiers. Companion dataset to the
+                <em>Data in Brief</em> descriptor paper.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://doi.org/10.5281/zenodo.14927602"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Zenodo Repository
+                </a>
+              </div>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Sanctions and Russian online prices (Dataset)
+                </h4>
+                <span class="entry-badge">Open Access</span>
+              </div>
+              <p class="entry-summary">
+                High-frequency web-scraped online price data underlying
+                <em>Sanctions and Russian online prices</em> (<em>Journal of
+                Economic Behavior &amp; Organization</em>, 2024).
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://data.mendeley.com/datasets/n3zjsfdbvr/2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mendeley Data
+                </a>
+              </div>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  US consumer prices data 2017&ndash;18 for sub-national CPI-U
+                  calculations using TiPRD model and R implementation
+                </h4>
+                <span class="entry-badge">Open Access</span>
+              </div>
+              <p class="entry-summary">
+                U.S. consumer price data for 2017&ndash;2018 together with an R
+                implementation of the Time-Interaction-Region Product Dummy
+                (TiRPD) model for computing sub-national CPI-U spatial price
+                indices. Companion dataset to the <em>Economies</em> (2022)
+                article.
+              </p>
+              <div class="entry-actions">
+                <a
+                  class="action-link"
+                  href="https://data.mendeley.com/datasets/w293jxpggj/2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mendeley Data
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4b. Not Published Datasets -->
+        <div class="subsection" aria-labelledby="datasets-unpublished-heading">
+          <h3 id="datasets-unpublished-heading" class="subsection-title">
+            Not (Yet?) Published
+          </h3>
+          <div class="entry-list">
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Daily energy prices in Italy (Extended)
+                </h4>
+                <span class="entry-badge">Ongoing</span>
+              </div>
+              <p class="entry-summary">
+                Extended version of the published Italian daily energy prices
+                dataset, with substantially longer temporal coverage and daily
+                collection still ongoing.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">Daily grocery prices in Italy</h4>
+                <span class="entry-badge">Ongoing</span>
+              </div>
+              <p class="entry-summary">
+                Over 200 million daily price records collected continuously
+                since December 2020 across multiple Italian retail chains and
+                locations, reflecting chain and store entries and exits over
+                time.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Daily grocery prices in Russia (Extended)
+                </h4>
+                <span class="entry-badge">Through mid-2025</span>
+              </div>
+              <p class="entry-summary">
+                Extended version of the published dataset for
+                <em>Sanctions and Russian online prices</em>, covering through
+                mid-2025 with over 140 million daily price records.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Daily grocery prices in European countries
+                </h4>
+                <span class="entry-badge">Ongoing</span>
+              </div>
+              <p class="entry-summary">
+                Daily online grocery price data collected since 2021 with
+                irregular coverage across twelve countries&mdash;several still
+                actively collected: Malta, Germany, Poland, Norway, France,
+                Spain, Portugal, Austria, the Netherlands, Albania, Serbia, and
+                Bulgaria.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Weekly flight prices (routes departing Italy)
+                </h4>
+                <span class="entry-badge">Ongoing</span>
+              </div>
+              <p class="entry-summary">
+                Weekly airfare quotes across a set of routes originating in
+                Italy, combining Amadeus data (September 2023&ndash;July 2026)
+                with ongoing collection from Google Flights starting February
+                2026.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">
+                  Monthly hotel prices in 7 Italian cities
+                </h4>
+                <span class="entry-badge">Ongoing</span>
+              </div>
+              <p class="entry-summary">
+                Monthly accommodation prices across seven Italian cities,
+                combining Amadeus data (November 2024&ndash;July 2026) with
+                ongoing collection from Google Hotels starting June 2026.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-header">
+                <h4 class="entry-title">Electronics prices in Italy</h4>
+                <span class="entry-badge">Ongoing</span>
+              </div>
+              <p class="entry-summary">
+                Consumer electronics price series collected daily from July 2023
+                to January 2025 and restarted in December 2026 at weekly
+                frequency.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           5. Courses Delivered as a Trainer
+           ================================================================ -->
+      <section
+        id="courses"
+        class="page-section"
+        aria-labelledby="courses-heading"
+      >
+        <div class="section-header">
+          <h2 id="courses-heading">Courses &amp; Training</h2>
+          <p class="section-subtitle">
+            Workshops and technical courses delivered as a trainer.
+          </p>
+        </div>
+
+        <div class="entry-list">
+          <article class="entry-card">
+            <div class="entry-header">
+              <h3 class="entry-title">
+                Modernizing Official Price Statistics
+              </h3>
+              <div class="entry-badges">
+                <span class="entry-badge">Abidjan</span>
+                <span class="entry-badge">2026</span>
+              </div>
+            </div>
+            <p class="entry-meta">Organized by: World Bank &amp; ENSEA</p>
+            <p class="entry-summary">
+              Five-day intensive workshop with hands-on sessions for National
+              Statistical Organizations from WAEMU countries, covering automated
+              data collection via APIs and web scraping alongside scanner data
+              and administrative data sources to strengthen and modernize
+              official price statistics production.
+            </p>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h3 class="entry-title">
+                AI, Machine Learning, and Web Scraping for Macroeconomic
+                Forecasting
+              </h3>
+              <div class="entry-badges">
+                <span class="entry-badge">Rome</span>
+                <span class="entry-badge">2026</span>
+              </div>
+            </div>
+            <p class="entry-meta">
+              Organized by: Bank of Italy
+            </p>
+            <p class="entry-summary">
+              One-day technical session delivered during a Bank of Tanzania
+              study visit, covering how AI, machine learning, and web-scraped
+              alternative data can support macroeconomic forecasting and policy
+              monitoring.
+            </p>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h3 class="entry-title">
+                Design AI Systems
+              </h3>
+              <div class="entry-badges">
+                <span class="entry-badge">Remote</span>
+                <span class="entry-badge">2025</span>
+              </div>
+            </div>
+            <p class="entry-meta">Organized by: LUISS Business School</p>
+            <p class="entry-summary">
+              Taught the &ldquo;Design AI Systems&rdquo; module for the
+              Executive Programme in Managing Artificial Intelligence, focusing
+              on practical architecture choices, applied use cases, and
+              strategic implementation.
+            </p>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h3 class="entry-title">
+                Alternative Data Sources for Official Statistics
+              </h3>
+              <div class="entry-badges">
+                <span class="entry-badge">Perugia</span>
+                <span class="entry-badge">2023</span>
+              </div>
+            </div>
+            <p class="entry-meta">Organized by: World Bank</p>
+            <p class="entry-summary">
+              Five-day hands-on training for African National Statistical
+              Organizations on leveraging web scraping and API integrations to
+              complement traditional price data collection and streamline statistical
+              workflows.
+            </p>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h3 class="entry-title">
+                Web-Scraped Data for Official Price Statistics
+              </h3>
+              <div class="entry-badges">
+                <span class="entry-badge">Remote &amp; Kigali</span>
+                <span class="entry-badge">2023</span>
+              </div>
+            </div>
+            <p class="entry-meta">
+              Organized by: UN Big Data Hub for Africa
+            </p>
+            <p class="entry-summary">
+              Blended training program (30 hours online plus 5 days on-site) for
+              five African National Statistical Organizations covering the
+              end-to-end acquisition, cleaning, and processing of web-scraped
+              data for consumer price statistics.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           6. Contact (External Form Service)
+           ================================================================ -->
+      <section
+        id="contact"
+        class="page-section"
+        aria-labelledby="contact-heading"
+      >
+        <div class="section-header">
+          <h2 id="contact-heading">Contact</h2>
+          <p class="section-subtitle">
+            Questions about my research, software, or potential collaborations?
+            Send me a message!
+          </p>
+        </div>
+
+        <article class="contact-card">
+          <form data-formr="751b799b1a234f7c" action="https://forms.metal.gg8.eu/api/submit/751b799b1a234f7c" method="post" enctype="multipart/form-data">
+<!-- Honeypot field: must stay empty -->
+<input type="text" name="_website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="formr-hint" aria-hidden="true">* Required field</p>
+<p>
+<label>Name <span class="formr-required" aria-hidden="true">*</span><br><input type="text" name="name" required maxlength="50" placeholder="Your name"></label>
+</p>
+<p>
+<label>E-mail <span class="formr-required" aria-hidden="true">*</span><br><input type="email" name="email" required maxlength="150" placeholder="Your email"></label>
+</p>
+<p>
+<label>Message <span class="formr-required" aria-hidden="true">*</span><br><textarea name="message" rows="5" required maxlength="5000" placeholder="Your message for me"></textarea></label>
+</p>
+<button type="submit">Send</button>
+<div data-formr-status role="status" aria-live="polite"></div>
+</form>
+<script>
+(function () {
+  var form = document.querySelector('form[data-formr="751b799b1a234f7c"]');
+  if (!form) return;
+  var button = form.querySelector('[type="submit"]');
+  var status = form.querySelector('[data-formr-status]');
+  var label = button ? button.textContent : '';
+
+  function each(list, fn) {
+    Array.prototype.forEach.call(list, fn);
+  }
+
+  function show(message) {
+    if (status) status.textContent = message;
+    if (button) {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  }
+
+  /* A field the server refused is marked and gets its message right under
+     it, so that the visitor sees what to change without hunting for it. */
+
+  function controls(name) {
+    return form.querySelectorAll('[name="' + name + '"]');
+  }
+
+  function errorId(name) {
+    return 'formr-error-751b799b1a234f7c-' + name;
+  }
+
+  function clearError(name) {
+    var message = form.querySelector('#' + errorId(name));
+    if (message) message.parentNode.removeChild(message);
+    var list = controls(name);
+    each(list, function (control) {
+      control.removeAttribute('aria-invalid');
+      // Keep whatever description the page itself had given the field.
+      var others = (control.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter(function (id) {
+          return id && id !== errorId(name);
+        });
+      if (others.length) {
+        control.setAttribute('aria-describedby', others.join(' '));
+      } else {
+        control.removeAttribute('aria-describedby');
+      }
+    });
+    // A group of radio buttons or checkboxes wears the mark on its title.
+    var group = list.length > 1 ? list[0].closest('fieldset') : null;
+    if (group) group.classList.remove('formr-invalid');
+  }
+
+  function clearErrors() {
+    var names = [];
+    each(form.querySelectorAll('[aria-invalid]'), function (control) {
+      if (control.name && names.indexOf(control.name) < 0) names.push(control.name);
+    });
+    each(names, clearError);
+  }
+
+  function showError(name, text) {
+    // Only a plain name may go into a selector.
+    if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) return;
+    var list = controls(name);
+    if (!list.length) return;
+    var last = list[list.length - 1];
+    var message = document.createElement('span');
+    message.className = 'formr-error';
+    message.id = errorId(name);
+    message.textContent = text;
+    // Under the whole field, or under the last option of a group.
+    var anchor = last.closest('label') || last;
+    anchor.parentNode.insertBefore(message, anchor.nextSibling);
+    each(list, function (control) {
+      control.setAttribute('aria-invalid', 'true');
+    });
+    var described = list[0].getAttribute('aria-describedby');
+    list[0].setAttribute('aria-describedby', described ? described + ' ' + message.id : message.id);
+    var group = list.length > 1 ? last.closest('fieldset') : null;
+    if (group) group.classList.add('formr-invalid');
+  }
+
+  // In the order the fields appear on the page, whatever order the server
+  // listed them in.
+  function showErrors(errors) {
+    var names = [];
+    each(form.elements, function (control) {
+      if (
+        control.name &&
+        names.indexOf(control.name) < 0 &&
+        Object.prototype.hasOwnProperty.call(errors, control.name)
+      ) {
+        names.push(control.name);
+      }
+    });
+    each(names, function (name) {
+      showError(name, errors[name]);
+    });
+  }
+
+  // A field being corrected stops looking wrong.
+  function forgetError(event) {
+    var control = event.target;
+    if (control && control.name && control.getAttribute('aria-invalid')) clearError(control.name);
+  }
+  form.addEventListener('input', forgetError);
+  form.addEventListener('change', forgetError);
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    clearErrors();
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending\u2026';
+    }
+    if (status) status.textContent = '';
+
+    fetch(form.action, { method: 'POST', body: new FormData(form) })
+      .then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (body) {
+          var ok = response.ok && body.ok !== false;
+          return {
+            ok: ok,
+            message: body.message || (ok ? 'Thank you!' : 'Your submission could not be sent (' + response.status + '). Please try again.'),
+            fields: ok ? null : body.fields
+          };
+        });
+      })
+      .then(function (result) {
+        if (result.ok) form.reset();
+        if (result.fields) showErrors(result.fields);
+        show(result.message);
+        // Take the visitor to the first field to change; otherwise bring them
+        // back to the button, which lost the focus while it was disabled.
+        var first = form.querySelector('[aria-invalid]');
+        if (first) first.focus();
+        else if (button) button.focus();
+      })
+      .catch(function () {
+        show('Something went wrong. Please check your connection and try again.');
+      });
+  });
+})();</script>
 
 
-		<!-- Contact -->
-			<div class="wrapper style4">
-				<article id="contact" class="container 75%">
-					<header>
-						<h2>I'd love to hear from you.</h2>
-						<p>Just drop me a line and I'll get back to you.</p>
-					</header>
-					<div>
-						<div class="container-fluid">
-							<!-- Change the width and height values to suit you best -->
-<div class="typeform-widget" data-url="https://paluigi.typeform.com/to/tPw8sh" data-text="contact_lpcom" style="width:100%;height:300px;"></div>
-<script>(function(){var qs,js,q,s,d=document,gi=d.getElementById,ce=d.createElement,gt=d.getElementsByTagName,id='typef_orm',b='https://s3-eu-west-1.amazonaws.com/share.typeform.com/';if(!gi.call(d,id)){js=ce.call(d,'script');js.id=id;js.src=b+'widget.js';q=gt.call(d,'script')[0];q.parentNode.insertBefore(js,q)}})()</script>
-<div style="font-family: Sans-Serif;font-size: 12px;color: #999;opacity: 0.5; padding-top: 5px;">Powered by <a href="https://www.typeform.com/examples/forms/?utm_campaign=tPw8sh&amp;utm_source=typeform.com-3943504-Basic&amp;utm_medium=typeform&amp;utm_content=typeform-embedded-poweredbytypeform&amp;utm_term=EN" style="color: #999" target="_blank">Typeform</a></div>
-						</div>
-						<div class="row">
-							<div class="12u">
-								<hr />
-								<h3>Find me on ...</h3>
-								<ul class="social">
-									<li><a href="https://twitter.com/luigi_palumbo" target="_blank" class="icon fa-twitter"><span class="label">Twitter</span></a></li>
-									<li><a href="https://hk.linkedin.com/in/palumboluigi" target="_blank" class="icon fa-linkedin"><span class="label">LinkedIn</span></a></li>
 
-								</ul>
-								<hr />
-							</div>
-						</div>
-					</div>
-					<footer>
-						<ul id="copyright">
-							<li>&copy; Luigi Palumbo. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-						</ul>
-					</footer>
-				</article>
-			</div>
+        </article>
+      </section>
+    </main>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/skel.min.js"></script>
-			<script src="assets/js/skel-viewport.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-			<script src="assets/js/main.js"></script>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 Luigi Palumbo.</p>
+        <p>
+          The views expressed on this website are my own and do not necessarily
+          reflect those of my employer.
+        </p>
+      </div>
+    </footer>
 
-	</body>
+    <div
+      id="clipboard-status"
+      class="visually-hidden"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>
