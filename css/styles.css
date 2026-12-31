@@ -10,6 +10,7 @@
   --border-subtle: light-dark(rgba(15, 23, 42, 0.1), rgba(226, 232, 240, 0.14));
   --badge-bg: light-dark(#e2e8f0, #1e293b);
   --badge-fg: light-dark(#334155, #cbd5e1);
+  --btn-fg: light-dark(#373c44, #d6dce6);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -162,16 +163,16 @@ body {
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--border-subtle);
   background: transparent;
-  color: var(--pico-color);
+  color: var(--btn-fg);
   font-size: 0.9rem;
   line-height: 1;
 }
 
 .menu-button:hover,
 .menu-button:focus-visible {
-  background: var(--pico-secondary-hover-background);
-  color: var(--pico-secondary-inverse);
-  border-color: transparent;
+  background: var(--badge-bg);
+  color: var(--pico-primary);
+  border-color: var(--pico-primary);
 }
 
 /* Mobile popover menu (default narrow layout) */
@@ -300,7 +301,7 @@ body {
   block-size: 2.25rem;
   border: 1px solid var(--border-subtle);
   background: transparent;
-  color: var(--pico-color);
+  color: var(--btn-fg);
   line-height: 1;
 }
 
@@ -508,21 +509,24 @@ main.container {
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-block-start: 1.25rem;
+  gap: 0.5rem;
+  inline-size: 100%;
+  max-inline-size: 230px;
 }
 
 .social-link {
+  flex: 1 1 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--pico-border-radius);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: var(--pico-color);
+  color: var(--btn-fg);
   background: var(--pico-card-background-color);
   transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
@@ -638,7 +642,7 @@ main.container {
   border: 1px solid var(--border-subtle);
   border-radius: var(--pico-border-radius);
   background: transparent;
-  color: var(--pico-color);
+  color: var(--btn-fg);
   font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
@@ -666,7 +670,6 @@ main.container {
    ========================================================================== */
 
 .contact-card {
-  max-inline-size: 42rem;
   margin: 0;
   padding: 1.5rem;
   border: 1px solid var(--border-subtle);
